@@ -1,0 +1,35 @@
+<div id="admin-content">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-md-10 text-center">
+
+                <h1 class="display-1 text-danger">
+                    <%= status %>
+                </h1>
+
+                <h2 class="admin-heading mb-4">
+                    <%= title || 'Error' %>
+                </h2>
+
+                <p class="lead">
+                    <%= message || 'Something went wrong' %>
+                </p>
+
+                <% if (typeof stack !=='undefined' && stack) { %>
+                    <div class="mt-4 text-start">
+                        <pre class="bg-light p-3 border rounded">
+                            <%= stack %>
+                        </pre>
+                    </div>
+                    <% } %>
+
+                <a href="/admin" class="btn btn-primary mt-3">
+                    Go Back
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,153 @@
+<div class="col-md-8">
+  <!-- post-container -->
+  <div class="post-container">
+    <div class="post-content single-post">
+      
+      <h1><%= article.title %></h1>   <!-- Better to use h1 for article title -->
+      
+      <div class="post-information">
+        <span>
+          <i class="fa fa-tags" aria-hidden="true"></i>
+          <a href="/category/<%= article.category.slug %>"><%= article.category.name %></a>
+        </span>
+        <span>
+          <i class="fa fa-user" aria-hidden="true"></i>
+          <a href='/author/<%= article.author._id %>'><%= article.author.fullname %></a>
+        </span>
+        <span>
+          <i class="fa fa-calendar" aria-hidden="true"></i>
+          <%= article.createdAt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %>
+        </span>
+      </div>
+
+      <% if (article.image) { %>
+        <img class="single-feature-image" src="/uploads/<%= article.image %>" alt="<%= article.title %>" />
+      <% } %>
+
+      <!-- Main content from editor -->
+      <div class="article-body">
+        <%- article.content %>
+      </div>
+
+    </div>
+  </div>
+  <!-- /post-container -->
+
+  <!-- Comments Section -->
+  <div class="comments-section mt-5">
+    <h3>Comments</h3>
+
+    <!-- Comment Form -->
+    <div class="card mb-4">
+      <div class="card-body">
+
+        <form action="/single/<%= article._id %>/comment" method="POST">
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+
+            <input 
+              type="text"
+              class="form-control <%= errors && errors.name ? 'is-invalid' : '' %>"
+              name="name"
+              value="<%= old && old.name ? old.name : '' %>"
+            >
+
+            <% if(errors && errors.name){ %>
+              
+              <div class="invalid-feedback">
+                <%= errors.name.msg %>
+              </div>
+
+            <% } %>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+
+            <input 
+              type="email" 
+              class="form-control <%= errors?.email ? 'is-invalid' : '' %>" 
+              name="email"
+              value="<%= old?.email || '' %>"
+            >
+
+            <% if(errors?.email){ %>
+              <div class="invalid-feedback">
+                <%= errors.email.msg %>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- Comment -->
+          <div class="mb-3">
+            <label class="form-label">Comment</label>
+
+            <textarea 
+              class="form-control <%= errors?.content ? 'is-invalid' : '' %>" 
+              name="content"
+              rows="3"
+            ><%= old?.content || '' %></textarea>
+
+            <% if(errors?.content){ %>
+              <div class="invalid-feedback">
+                <%= errors.content.msg %>
+              </div>
+            <% } %>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Submit Comment
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Display Comments -->
+    <div class="comments-list">
+      <% comments.forEach(comment => { %>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6 class="card-subtitle mb-2 text-muted"><%= comment.name %></h6>
+          <p class="card-text"><%= comment.content %></p>
+         <%= comment.createdAt ? comment.createdAt.toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'}) : ''
+          %>
+        </div>
+      </div>
+
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<%- contentFor('frontendCSS') %>
+<style>
+  .article-body {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .article-body h2,
+  .article-body h3 {
+    margin: 1.5em 0 0.8em;
+  }
+
+  .article-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1.5em 0;
+  }
+
+  .article-body p {
+    margin-bottom: 1.2em;
+  }
+</style>

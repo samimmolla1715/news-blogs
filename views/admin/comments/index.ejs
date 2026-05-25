@@ -1,0 +1,135 @@
+<div id="admin-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="admin-heading"><i class="fa fa-comments"></i> Comments Management</h1>
+            </div>
+            <div class="col-md-12">
+                <div id="commentsTable"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" tabindex="-1" id="commentModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="commentModalTitle">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="commentModalBody">
+        <p>Modal body text goes here.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.4.0/dist/js/tabulator.min.js"></script>
+<script>
+    let tableData = <%- JSON.stringify(comments) %>
+
+    let tabulator = new Tabulator("#commentsTable", {
+        data: tableData,
+        layout: "fitColumns",
+        pagination:"local",
+        paginationSize:10,
+        paginationSizeSelector:[10, 20, 30, 40],
+        movableColumns:true,
+        responsiveLayout:"hide",
+        tooltips:true,
+        columns: [
+            { title: "S.No.", formatter: "rownum", width: 100, hozAlign: "center" },
+            { title: "Article", field: "article.title" },
+            { title: "Commented By", field: "name" },
+            { title: "Comment", field: "content" },
+            { title: "Status", field: "status" },
+            {
+                title: "Date & Time",
+                field: "createdAt",
+                formatter: function (cell) {
+                    const value = cell.getValue();
+                    const date = new Date(value);
+
+                    const d = String(date.getDate()).padStart(2, '0');
+                    const m = String(date.getMonth() + 1).padStart(2, '0');
+                    const y = date.getFullYear();
+
+                    const hours = String(date.getHours()).padStart(2, '0');
+                    const minutes = String(date.getMinutes()).padStart(2, '0');
+                    const seconds = String(date.getSeconds()).padStart(2, '0');
+
+                    return `${d}/${m}/${y} ${hours}:${minutes}:${seconds}`;
+                }
+            },
+            {
+                title: "Action",
+                formatter: function (cell) {
+                    return `<a onclick="viewComment('${cell.getData()._id}')" class="btn btn-primary btn-sm"><i class="fa fa-edit"></i></a>
+                            <a href="javascript:void(0)" onclick="deleteComment('${cell.getData()._id}')" class="btn btn-danger btn-sm"><i class="fa fa-trash-o"></i></a>`
+                }
+            }
+        ],
+
+    });  
+
+
+    function viewComment(id) {
+        console.log(id);
+        let comment = tableData.find(comment => comment._id == id);
+        document.getElementById("commentModalTitle").innerHTML = `Comment by ${comment.name}`;
+        document.getElementById("commentModalBody").innerHTML = `
+        <p><b> Comment: </b> ${comment.content}</p>
+
+        <select class="form-select form-select-sm" onchange="updateCommentStatus('${id}', this.value)" aria-label=".form-select-sm example">
+            <option value="pending" ${comment.status == 'pending' ? 'selected' : ''}>Pending</option>
+            <option value="approved" ${comment.status == 'approved' ? 'selected' : ''}>Approved</option>
+            <option value="rejected" ${comment.status == 'rejected' ? 'selected' : ''}>Rejected</option>
+        </select>
+        `;
+
+        let modal = new bootstrap.Modal(document.getElementById("commentModal"));
+        modal.show();
+        // console.log(comment);
+    }
+
+    async function updateCommentStatus(id, status) {
+        console.log(id, status);
+       await fetch(`/admin/update-comment-status/${id}`, {
+            method: "post",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                status: status
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            }
+        })
+    }
+    async function deleteComment(id) {
+        if (confirm("Are you sure you want to delete this comment?")) {
+            await fetch(`/admin/delete-comment/${id}`, {
+                method: "DELETE"
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.reload();
+                }
+            })
+        }
+    }
+</script>
+
+<%- contentFor('tabulatorCss') %>
+<link href="https://unpkg.com/tabulator-tables@6.4.0/dist/css/tabulator.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">

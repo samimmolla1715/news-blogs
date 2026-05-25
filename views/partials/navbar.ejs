@@ -1,0 +1,14 @@
+<div id="menu-bar">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <ul class='menu'>
+          <li><a href='/'>Home</a></li>
+          <% menus.forEach(function (category){ %>
+            <li><a href='/category/<%= category.slug %>'><%= category.name %></a></li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

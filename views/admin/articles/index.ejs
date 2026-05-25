@@ -1,0 +1,214 @@
+<div id="admin-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-10">
+                <h1 class="admin-heading"><i class="fa fa-file-text"></i> All Articles</h1>
+            </div>
+            <div class="col-md-2">
+                <a class="add-new" href="/admin/add-article">Add New Article</a>
+            </div>
+            <div class="col-md-12">
+                <div id="articlesTable"></div>
+                <!-- <table class="content-table" style="background: white;">
+                    <thead>
+                        <th>S.No.</th>
+                        <th>Title</th>
+                        <th>Article</th>
+                        <th>Date</th>
+                        <th>Author</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class='id'>1</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>2</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>3</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>4</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>5</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>6</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>7</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                        <tr>
+                            <td class='id'>8</td>
+                            <td>Lorem ipsum dolor sit amet</td>
+                            <td>Html</td>
+                            <td>01 Nov, 2025</td>
+                            <td>Admin</td>
+                            <td class='edit'><a href='update-article.html'><i class='fa fa-edit'></i></a></td>
+                            <td class='delete'><a href='delete-article.html'><i class='fa fa-trash-o'></i></a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <nav aria-label="...">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link">Previous</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item active">
+                            <a class="page-link" href="#" aria-current="page">2</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.4.0/dist/js/tabulator.min.js"></script>
+<script>
+    let tableData = <%- JSON.stringify(articles) %>;
+    let categories = <%- JSON.stringify(categories) %>;
+
+    let categoryOptions = { "": "All" };
+
+    categories.forEach(cat => {
+        if (cat && cat.name) {
+            categoryOptions[cat.name] = cat.name;
+        }
+    });
+
+
+    let tabulator = new Tabulator("#articlesTable", {
+        data: tableData,
+        layout: "fitColumns",
+        pagination: "local",
+        paginationSize: 10,
+        paginationSizeSelector: [10, 20, 30, 40],
+        movableColumns: true,
+        responsiveLayout: "hide",
+        tooltips: true,
+
+        columns: [
+            { title: "S.No.", formatter: "rownum", width: 100, hozAlign: "center" },
+            { title: "Title", field: "title", headerFilter: "input" },
+            {
+                title: "Category Name",
+                field: "category.name",
+                headerFilter: "list", // safer than "select"
+                headerFilterParams: {
+                    values: categoryOptions
+                }
+            },
+
+            { title: "Author Name", field: "author.fullname", headerFilter: "input" },
+            {
+                title: "Image",
+                field: "image",
+                formatter: function (cell) {
+                    let img = cell.getValue();
+                    if (!img) return "No Image";
+
+                    return `<img src="/uploads/${img}" 
+                    style="width:50px;height:50px;object-fit:cover;border-radius:5px;" />`;
+                }
+            },
+            {
+                title: "Date",
+                field: "createdAt",
+                formatter: function (cell) {
+                    let date = new Date(cell.getValue());
+                    let y = date.getFullYear();
+                    let m = date.getMonth() + 1;
+                    let d = date.getDate();
+                    return `${d}/${m}/${y}`;
+                }
+            },
+
+            {
+                title: "Actions",
+                formatter: function (cell) {
+                    return `
+                    <a href="/admin/edit-article/${cell.getData()._id}" class="btn btn-primary btn-sm">
+                        <i class="fa fa-edit"></i>
+                    </a>
+                    <a href="javascript:void(0)" onclick="deleteArticle('${cell.getData()._id}')" class="btn btn-danger btn-sm">
+                        <i class="fa fa-trash-o"></i>
+                    </a>
+                `;
+                }
+            }
+        ]
+    });
+
+    async function deleteArticle(id) {
+        if (confirm("Are you sure you want to delete this Article?")) {
+            try {
+                let response = await fetch(`/admin/delete-article/${id}`, {
+                    method: "DELETE"
+                })
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    console.error("Failed to delete user");
+                }
+            } catch (error) {
+                console.log("Error:", error);
+            }
+        }
+    }
+</script>
+
+<%- contentFor('tabulatorCss') %>
+    <link href="https://unpkg.com/tabulator-tables@6.4.0/dist/css/tabulator.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">

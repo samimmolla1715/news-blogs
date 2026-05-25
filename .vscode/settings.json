@@ -1,0 +1,5 @@
+{
+    "codeium.useSecretStorage": false,
+    "codeium.detectProxy": true,
+    "codeium.disableTabJump": true
+}
